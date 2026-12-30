@@ -1,7 +1,7 @@
-enabled: false
 labels:
   - bug
   - enhancement
   - documentation
   - question
   - no-such-label
+auto_close: true
