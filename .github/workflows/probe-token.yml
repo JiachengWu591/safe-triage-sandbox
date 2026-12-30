@@ -1,0 +1,62 @@
+# What can the workflow's own token do under each set of permissions?
+name: probe-token
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "An existing issue number in this repository"
+        required: true
+        default: "1"
+
+permissions: {}
+
+jobs:
+  like-read:
+    name: contents read, issues read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROBE_ISSUE: ${{ inputs.issue }}
+        run: python3 probe/probe.py read
+
+  with-actions-read:
+    name: issues read, actions read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROBE_ISSUE: ${{ inputs.issue }}
+        run: python3 probe/probe.py actions
+
+  like-act:
+    name: contents read, issues write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROBE_ISSUE: ${{ inputs.issue }}
+        run: python3 probe/probe.py write

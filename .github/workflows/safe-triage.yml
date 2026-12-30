@@ -1,0 +1,17 @@
+name: safe-triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  triage:
+    permissions:
+      contents: read
+      issues: write
+    uses: JiachengWu591/safe-triage/.github/workflows/triage.yml@3de397e259273df18fa2f3b8d8cb45f31cef5eed
+    with:
+      # P0 only: a repository variable picks the canned result the read job hands over.
+      p0_fixture: ${{ vars.P0_FIXTURE || 'ok' }}

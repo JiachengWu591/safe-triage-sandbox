@@ -1,0 +1,20 @@
+# Does `cache-mode: none` stop a job from saving to the Actions cache?
+name: probe-cache
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+cache-mode: none
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: mkdir -p probe-dir && date > probe-dir/stamp
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: probe-dir
+          key: p0-probe-cache-${{ github.run_id }}

@@ -1,0 +1,15 @@
+# Exists only to show whether a label added by GITHUB_TOKEN starts another workflow.
+name: label-echo
+
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "a label was added"

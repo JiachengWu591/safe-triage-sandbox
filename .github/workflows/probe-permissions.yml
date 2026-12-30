@@ -1,0 +1,15 @@
+# Calls safe-triage while granting less than its act job asks for.
+# Expected: GitHub refuses to start the run.
+name: probe-permissions
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  triage:
+    permissions:
+      contents: read
+      issues: read
+    uses: JiachengWu591/safe-triage/.github/workflows/triage.yml@3de397e259273df18fa2f3b8d8cb45f31cef5eed
