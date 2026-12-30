@@ -4,5 +4,5 @@ labels:
   - documentation
   - question
   - no-such-label
-mode: apply
-language: en
+mode: suggest
+language: zh
