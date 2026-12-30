@@ -1,8 +1,7 @@
+enabled: false
 labels:
   - bug
   - enhancement
   - documentation
   - question
   - no-such-label
-mode: suggest
-language: zh
