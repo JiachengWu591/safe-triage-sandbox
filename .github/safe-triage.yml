@@ -1,10 +1,8 @@
-# `no-such-label` is listed here but deliberately not created in the repository,
-# to exercise the "label is in the list but not in the repository" refusal.
 labels:
   - bug
   - enhancement
   - documentation
   - question
   - no-such-label
-mode: suggest
+mode: apply
 language: en
