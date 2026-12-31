@@ -1,0 +1,47 @@
+# P3 probe, reusable: stands in for safe-triage's index.yml.
+# Can a scheduled run leave an index in the cache for the read job to find?
+# The file is random bytes, as large as the biggest index measured in P2 (23 MB).
+name: probe-index-build
+
+on:
+  workflow_call:
+
+permissions: {}
+
+cache-mode: none
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+    # The only job anywhere that may save. It has no model key and handles no new issue.
+    cache-mode: write
+    steps:
+      - name: Make a stand-in index
+        env:
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          folder = pathlib.Path("probe-index")
+          folder.mkdir()
+          data = os.urandom(23_000_000)
+          (folder / "index.bin").write_bytes(data)
+          stamp = {
+              "event": os.environ["EVENT"],
+              "run_id": os.environ["RUN_ID"],
+              "sha256": hashlib.sha256(data).hexdigest(),
+          }
+          (folder / "stamp.json").write_text(json.dumps(stamp), encoding="utf-8")
+          print("built", stamp)
+          PY
+
+      - name: Save it
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: probe-index
+          key: probe-index-${{ github.event_name }}-${{ github.run_id }}
